@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>바람상점</title>
+    <meta name="theme-color" content="#f5f3ed">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="바람상점 홈">바람상점<span>STORE</span></a>
+      <a class="nav-link" href="#products">상품 둘러보기 <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">SMALL THINGS, GOOD DAYS</p>
+          <h1 id="hero-heading">바람상점</h1>
+          <p class="hero-description">매일의 순간을 기분 좋게 채워 줄<br>작고 다정한 물건들을 만나 보세요.</p>
+          <a class="primary-link" href="#products">상품 만나보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-photo">
+          <img src="./images/teal-mug.png" alt="햇살이 비치는 테이블 위 청록색 머그컵">
+          <span class="photo-caption">A MOMENT<br>JUST FOR YOU</span>
+        </div>
+        <span class="hero-stamp" aria-hidden="true">GOOD<br>THINGS<br>INSIDE</span>
+      </section>
+
+      <section id="products" class="products-section" aria-labelledby="products-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CURATED FOR YOUR DAY</p>
+            <h2 id="products-heading">오늘의 작은 발견</h2>
+          </div>
+          <p class="section-note">오래 곁에 두고 싶은 세 가지 물건</p>
+        </div>
+        <div id="product-list" class="product-list" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="#home">바람상점<span>STORE</span></a>
+      <p>좋은 물건과 함께, 오늘도 산뜻하게.</p>
+    </footer>
+  </body>
+</html>
