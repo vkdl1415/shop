@@ -28,7 +28,7 @@
         <span class="hero-stamp" aria-hidden="true">GOOD<br>THINGS<br>INSIDE</span>
       </section>
 
-      <section id="products" class="products-section" aria-labelledby="products-heading">
+      <section class="products-section" aria-labelledby="products-heading">
         <div class="section-heading">
           <div>
             <p class="eyebrow">CURATED FOR YOUR DAY</p>
@@ -36,6 +36,9 @@
           </div>
           <p class="section-note">오래 곁에 두고 싶은 세 가지 물건</p>
         </div>
+        <label for="search">상품명 검색</label>
+        <input id="search" type="search" autocomplete="off">
+        <button id="reset" type="button">검색 초기화</button>
         <p id="message" role="status"></p>
         <ul id="products" class="products" aria-live="polite"></ul>
       </section>

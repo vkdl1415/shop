@@ -208,7 +208,7 @@ main {
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin: 0;
   padding: 0;
@@ -270,6 +270,7 @@ main {
 }
 
 .product-add-button {
+  min-height: 44px;
   margin-top: 1rem;
   padding: 0.65rem 0.9rem;
   border: 1px solid #28564e;
@@ -309,9 +310,15 @@ main {
   font-size: 0.78rem;
 }
 
-a:focus-visible {
-  outline: 3px solid #be795b;
-  outline-offset: 4px;
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -330,10 +337,6 @@ a:focus-visible {
 
   .hero-stamp {
     right: 1rem;
-  }
-
-  .products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
