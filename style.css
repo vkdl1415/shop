@@ -206,10 +206,13 @@ main {
   font-size: 0.85rem;
 }
 
-.product-list {
+.products {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .product-card {
@@ -266,9 +269,32 @@ main {
   font-weight: 700;
 }
 
+.product-add-button {
+  margin-top: 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #28564e;
+  border-radius: 999px;
+  background: transparent;
+  color: #28564e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.product-add-button:hover {
+  background: #28564e;
+  color: #fffdf7;
+}
+
 .load-error {
   grid-column: 1 / -1;
   color: #a33434;
+}
+
+#message {
+  margin: 0 0 1rem;
 }
 
 .site-footer {
@@ -306,7 +332,7 @@ a:focus-visible {
     right: 1rem;
   }
 
-  .product-list {
+  .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -377,7 +403,7 @@ a:focus-visible {
     gap: 0.5rem;
   }
 
-  .product-list {
+  .products {
     gap: 0.7rem;
   }
 

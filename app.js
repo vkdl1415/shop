@@ -1,48 +1,66 @@
-const productList = document.querySelector("#product-list");
+const productsList = document.querySelector("#products");
+const message = document.querySelector("#message");
 
 try {
   const response = await fetch("./products.json");
   if (!response.ok) {
-    throw new Error(`상품 목록을 불러오지 못했습니다: ${response.status}`);
-  }
+    message.className = "load-error";
+    message.textContent = `상품 데이터를 불러오지 못했습니다. (HTTP ${response.status})`;
+  } else {
+    const data = await response.json();
+    if (!Array.isArray(data)) {
+      message.className = "load-error";
+      message.textContent = "상품 데이터 형식이 올바르지 않습니다.";
+    } else {
+      const products = data.filter(
+        (product) => Number.isInteger(product.price) && product.price >= 0,
+      );
 
-  const products = await response.json();
-  for (const product of products) {
-    const card = document.createElement("article");
-    card.className = "product-card";
+      if (products.length === 0) {
+        message.textContent = "등록된 상품이 없습니다.";
+      } else {
+        for (const product of products) {
+          const card = document.createElement("li");
+          card.className = "product-card";
 
-    const image = document.createElement("img");
-    image.className = "product-image";
-    image.src = product.image;
-    image.alt = `${product.name} 상품 사진`;
-    image.loading = "lazy";
+          const image = document.createElement("img");
+          image.className = "product-image";
+          image.src = product.image;
+          image.alt = `${product.name} 상품 사진`;
+          image.loading = "lazy";
 
-    const info = document.createElement("div");
-    info.className = "product-info";
+          const info = document.createElement("div");
+          info.className = "product-info";
 
-    const id = document.createElement("p");
-    id.className = "product-id";
-    id.textContent = `LIFE OBJECT  /  ${product.id}`;
+          const id = document.createElement("p");
+          id.className = "product-id";
+          id.textContent = `LIFE OBJECT  /  ${product.id}`;
 
-    const name = document.createElement("h3");
-    name.textContent = product.name;
+          const name = document.createElement("h3");
+          name.textContent = product.name;
 
-    const price = document.createElement("p");
-    price.className = "product-price";
-    price.textContent = `${product.price.toLocaleString("ko-KR")}원`;
+          const price = document.createElement("p");
+          price.className = "product-price";
+          price.textContent = `${product.price.toLocaleString("ko-KR")}원`;
 
-    const details = document.createElement("div");
-    details.className = "product-details";
-    details.append(name, price);
+          const details = document.createElement("div");
+          details.className = "product-details";
+          details.append(name, price);
 
-    info.append(id, details);
-    card.append(image, info);
-    productList.append(card);
+          const addButton = document.createElement("button");
+          addButton.className = "product-add-button";
+          addButton.type = "button";
+          addButton.textContent = `${product.name} 담기`;
+
+          info.append(id, details, addButton);
+          card.append(image, info);
+          productsList.append(card);
+        }
+      }
+    }
   }
 } catch (error) {
   console.error(error);
-  const message = document.createElement("p");
   message.className = "load-error";
-  message.textContent = "상품을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
-  productList.append(message);
+  message.textContent = "상품 데이터를 불러오지 못했습니다.";
 }
