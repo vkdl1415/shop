@@ -1,6 +1,6 @@
 :root {
-  color: #27341e;
-  background: #f4f3ee;
+  color: #25411d;
+  background: #ffffff;
   font-family: "Segoe UI", "Malgun Gothic", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,6 +18,10 @@ html {
 body {
   min-width: 320px;
   margin: 0;
+  /* 깨끗한 화이트 캔버스 위에 아주 은은한 연둣빛 도트 패턴 */
+  background-color: #ffffff;
+  background-image: radial-gradient(#dce8cf 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
 }
 
 .topbar,
@@ -35,13 +39,24 @@ body {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.55rem;
-  color: #27341e;
-  font-size: 1.25rem;
+  color: #2b5924;
+  font-size: 1.28rem;
   font-weight: 800;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.05em;
   text-decoration: none;
+}
+
+/* 브랜드명 앞 싱그러운 나뭇잎 아이콘 */
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238bc34a' fill-opacity='0.35' stroke='%232e6b27' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E");
 }
 
 .brand span,
@@ -53,22 +68,39 @@ body {
 }
 
 .brand span {
-  color: #7d8973;
+  color: #7ea356;
   font-size: 0.58rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.18em;
 }
 
 .nav-link {
-  color: #46632d;
-  font-size: 0.88rem;
-  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid #35702c;
+  border-radius: 999px;
+  background: #f5faef;
+  color: #2b5924;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  background: #35702c;
+  color: #ffffff;
 }
 
 .nav-link span {
   margin-left: 0.35rem;
-  color: #b5764c;
+  color: #7eb838;
+}
+
+.nav-link:hover span {
+  color: #d9f2b4;
 }
 
 main {
@@ -76,111 +108,145 @@ main {
   margin: 0 auto;
 }
 
+/* 히어로 섹션: 레퍼런스 카드처럼 밝은 화이트/크림 캔버스 + 초록 프레임 + 다양한 보태니컬 나뭇잎 일러스트 */
 .hero {
   position: relative;
   display: grid;
-  min-height: 470px;
+  min-height: 490px;
   grid-template-columns: 1.05fr 0.95fr;
   overflow: hidden;
-  border-radius: 8px;
-  /* 이미지 배경의 차분한 세이지/올리브 빛 웜 그레이 */
-  background: #dfe4d7;
+  border: 5px solid #35702c;
+  border-radius: 22px;
+  background-color: #fbfdf8;
+  box-shadow: 0 18px 40px rgb(53 112 44 / 10%);
+  /* 밝은 화이트 바탕 위 은행잎·유칼립투스·야자잎 등 다양한 연두/초록 잎사귀 패턴 */
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 520' fill='none'%3E%3Cdefs%3E%3CradialGradient id='softGlow' cx='0.35' cy='0.5' r='0.65'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='75%25' stop-color='%23f5faee'/%3E%3Cstop offset='100%25' stop-color='%23ebf4e0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='520' fill='url(%23softGlow)'/%3E%3C!-- 좌측 상단 유칼립투스 줄기 --%3E%3Cg transform='translate(38, 28)' opacity='0.85'%3E%3Cpath d='M22 10 L22 175' stroke='%2399c255' stroke-width='2.5' stroke-linecap='round'/%3E%3Cellipse cx='12' cy='25' rx='10' ry='7' fill='%23bdd97e'/%3E%3Cellipse cx='32' cy='40' rx='11' ry='7' fill='%23a8cc66'/%3E%3Cellipse cx='11' cy='60' rx='11' ry='8' fill='%23c8e28e'/%3E%3Cellipse cx='33' cy='78' rx='10' ry='7' fill='%239bc254'/%3E%3Cellipse cx='12' cy='98' rx='12' ry='8' fill='%23b5d674'/%3E%3Cellipse cx='32' cy='118' rx='11' ry='7' fill='%23c8e28e'/%3E%3Cellipse cx='13' cy='138' rx='10' ry='7' fill='%23a4c961'/%3E%3C/g%3E%3C!-- 상단 중앙 진초록 단풍/담쟁이 잎 --%3E%3Cg transform='translate(510, 22)' opacity='0.9'%3E%3Cpath d='M35 8 C24 14, 10 12, 8 24 C6 36, 18 46, 35 58 C52 46, 64 36, 62 24 C60 12, 46 14, 35 8 Z' fill='%232e7229'/%3E%3Cpath d='M35 14 L35 66 M35 34 L20 24 M35 42 L50 30' stroke='%238bc34a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/g%3E%3C!-- 상단 연두색 물방울 나뭇잎 --%3E%3Cg transform='translate(430, 30) rotate(-12)' opacity='0.85'%3E%3Cellipse cx='16' cy='28' rx='12' ry='24' fill='%23b9d977'/%3E%3Cpath d='M16 6 L16 58' stroke='%234c7c34' stroke-width='1.6' stroke-linecap='round'/%3E%3C/g%3E%3C!-- 하단 좌측 칼라디움(하트형 잎맥) 일러스트 --%3E%3Cg transform='translate(42, 345) rotate(-8)' opacity='0.88'%3E%3Cpath d='M45 12 C25 0, 5 18, 12 48 C18 76, 36 96, 45 112 C54 96, 72 76, 78 48 C85 18, 65 0, 45 12 Z' fill='%2333732a'/%3E%3Cpath d='M45 22 L45 102 M45 38 L24 26 M45 54 L20 46 M45 70 L24 66 M45 38 L66 26 M45 54 L70 46 M45 70 L66 66' stroke='%23cde49b' stroke-width='3.2' stroke-linecap='round'/%3E%3C/g%3E%3C!-- 하단 중앙 은행잎 일러스트 --%3E%3Cg transform='translate(515, 385) rotate(8)' opacity='0.88'%3E%3Cpath d='M55 75 C25 70, 5 45, 15 20 C32 28, 45 25, 55 15 C65 25, 78 28, 95 20 C105 45, 85 70, 55 75 Z' fill='%23598c3c'/%3E%3Cpath d='M55 15 C65 25, 78 28, 95 20 C105 45, 85 70, 55 75 Z' fill='%239ec467'/%3E%3Cpath d='M55 72 L55 96' stroke='%23477530' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C!-- 중앙 하단 밝은 연두 하트잎 --%3E%3Cg transform='translate(380, 405)' opacity='0.85'%3E%3Cpath d='M35 12 C18 2, 4 18, 12 40 C18 56, 30 66, 35 74 C40 66, 52 56, 58 40 C66 18, 52 2, 35 12 Z' fill='%23b5d672'/%3E%3Cpath d='M35 12 C18 2, 4 18, 12 40 C18 56, 30 66, 35 74 Z' fill='%236c9e43'/%3E%3C/g%3E%3C!-- 우측 상단 고사리/아카시아 잎줄기 --%3E%3Cg transform='translate(1110, 35) rotate(14)' opacity='0.85'%3E%3Cpath d='M25 10 Q32 85 22 165' stroke='%233d7830' stroke-width='2.2' fill='none'/%3E%3Cellipse cx='14' cy='28' rx='10' ry='5' transform='rotate(-25 14 28)' fill='%23478537'/%3E%3Cellipse cx='36' cy='34' rx='10' ry='5' transform='rotate(25 36 34)' fill='%23478537'/%3E%3Cellipse cx='13' cy='54' rx='11' ry='5' transform='rotate(-25 13 54)' fill='%23599645'/%3E%3Cellipse cx='37' cy='60' rx='11' ry='5' transform='rotate(25 37 60)' fill='%23599645'/%3E%3Cellipse cx='14' cy='80' rx='10' ry='5' transform='rotate(-25 14 80)' fill='%23478537'/%3E%3Cellipse cx='36' cy='86' rx='10' ry='5' transform='rotate(25 36 86)' fill='%23478537'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .hero-copy {
-  z-index: 1;
+  z-index: 2;
   align-self: center;
-  padding: 4rem 0 4rem clamp(2rem, 7vw, 6rem);
+  padding: 4rem 1.5rem 4rem clamp(2.5rem, 6.5vw, 5.5rem);
 }
 
+/* 레퍼런스의 연두색 'BOTANICAL' 타이포 감성을 담은 밝은 배지 */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0 0 1rem;
-  color: #7a6e59;
-  font-size: 0.66rem;
-  font-weight: 700;
+  padding: 0.42rem 0.9rem;
+  border: 1.5px solid #b8d888;
+  border-radius: 999px;
+  background: #f1f8e6;
+  color: #55852e;
+  font-size: 0.68rem;
+  font-weight: 800;
 }
 
+.eyebrow::before {
+  content: "🌱";
+  font-size: 0.82rem;
+  letter-spacing: 0;
+}
+
+/* 레퍼런스 중앙의 굵은 포레스트 그린 'HELLO' 타이틀 느낌 */
 .hero h1 {
   margin: 0;
-  color: #2c3d21;
-  font-size: clamp(3.2rem, 7vw, 5.7rem);
-  letter-spacing: -0.1em;
-  line-height: 1.12;
+  color: #2e6b27;
+  font-size: clamp(3.2rem, 6.8vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 1.1;
 }
 
 .hero-description {
-  margin: 1.4rem 0 1.8rem;
-  color: #546349;
-  font-size: 1rem;
-  line-height: 1.9;
+  margin: 1.35rem 0 1.85rem;
+  color: #4b6940;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.85;
 }
 
+/* 경쾌하고 산뜻한 보태니컬 그린 버튼 */
 .primary-link {
   display: inline-flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.9rem 1.2rem;
+  gap: 1.25rem;
+  padding: 0.92rem 1.45rem;
   border-radius: 999px;
-  /* 메인 레퍼런스 컬러 Lawn (#5A7F3A) */
-  background: #5a7f3a;
-  color: #faf9f5;
-  font-size: 0.85rem;
-  font-weight: 650;
+  background: #35702c;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
   text-decoration: none;
+  box-shadow: 0 8px 20px rgb(53 112 44 / 22%);
   transition: background 160ms ease, transform 160ms ease;
 }
 
 .primary-link:hover {
   transform: translateY(-2px);
-  background: #46632d;
+  background: #7eb838;
+  color: #1f3817;
 }
 
 .hero-photo {
   position: relative;
+  z-index: 2;
   min-height: 100%;
-  padding: 2rem 3rem 2rem 0;
+  padding: 2.4rem 3.2rem 2.4rem 0;
 }
 
 .hero-photo img {
   width: 100%;
   height: 100%;
-  max-height: 410px;
-  border-radius: 48% 48% 8px 8px;
+  max-height: 405px;
+  border: 3px solid #96c45a;
+  border-radius: 48% 48% 16px 16px;
   object-fit: cover;
   object-position: center;
+  box-shadow: 0 14px 30px rgb(53 112 44 / 14%);
 }
 
 .photo-caption {
   position: absolute;
-  right: 3.8rem;
-  bottom: 3rem;
-  color: #faf9f5;
+  right: 4rem;
+  bottom: 3.2rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 88%);
+  color: #2e6b27;
   font-size: 0.58rem;
-  font-weight: 700;
-  line-height: 1.8;
+  font-weight: 800;
+  line-height: 1.6;
   text-align: right;
-  text-shadow: 0 1px 8px rgb(27 36 20 / 45%);
 }
 
 .hero-stamp {
   position: absolute;
   top: 2rem;
   right: 2rem;
+  z-index: 3;
   display: grid;
   width: 78px;
   height: 78px;
   place-content: center;
-  border: 1px solid rgb(250 249 245 / 80%);
+  border: 2px dashed #5d9438;
   border-radius: 50%;
-  color: #faf9f5;
+  background: #f5faee;
+  color: #2e6b27;
   font-size: 0.48rem;
+  font-weight: 800;
   line-height: 1.5;
   text-align: center;
   transform: rotate(10deg);
 }
 
 .products-section {
-  padding: 6rem 0 6.5rem;
+  padding: 5rem 0 6rem;
 }
 
 .section-heading {
@@ -189,6 +255,8 @@ main {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.6rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 2px solid #e5f0d8;
 }
 
 .section-heading .eyebrow {
@@ -197,61 +265,70 @@ main {
 
 .section-heading h2 {
   margin: 0;
-  color: #2c3d21;
+  color: #2b5924;
   font-size: clamp(1.7rem, 4vw, 2.4rem);
-  letter-spacing: -0.07em;
+  font-weight: 800;
+  letter-spacing: -0.06em;
 }
 
 .section-note {
   margin: 0 0 0.35rem;
-  color: #77836e;
-  font-size: 0.85rem;
+  color: #678758;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
-/* 검색 영역 스타일 추가 */
+/* 검색창 & 초기화 버튼 영역 */
 label[for="search"] {
   display: inline-block;
   margin-right: 0.5rem;
-  color: #4a5741;
+  color: #2e6b27;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 #search {
-  min-height: 40px;
-  margin-bottom: 1.25rem;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid #cfd6c6;
+  min-height: 42px;
+  margin-bottom: 1.4rem;
+  padding: 0.45rem 1rem;
+  border: 2px solid #cde2b4;
   border-radius: 999px;
-  background: #fcfbf8;
-  color: #27341e;
+  background: #ffffff;
+  color: #25411d;
   font: inherit;
   font-size: 0.88rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+#search:focus {
+  border-color: #35702c;
+  box-shadow: 0 0 0 3px rgb(126 184 56 / 22%);
+  outline: none;
 }
 
 #reset {
-  min-height: 40px;
+  min-height: 42px;
   margin-left: 0.35rem;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid #cfd6c6;
+  padding: 0.45rem 1.05rem;
+  border: 2px solid #cde2b4;
   border-radius: 999px;
-  background: #eaede4;
-  color: #46632d;
+  background: #f3f9eb;
+  color: #2e6b27;
   cursor: pointer;
   font: inherit;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   transition: background 160ms ease;
 }
 
 #reset:hover {
-  background: #dfe4d7;
+  background: #e1f0ce;
 }
 
 .products {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -259,22 +336,23 @@ label[for="search"] {
 
 .product-card {
   overflow: hidden;
-  border: 1px solid #e3e5dc;
-  border-radius: 7px;
-  background: #fcfbf8;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border: 2px solid #e1edd2;
+  border-radius: 14px;
+  background: #ffffff;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .product-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 35px rgb(44 61 33 / 10%);
+  border-color: #8bc34a;
+  box-shadow: 0 16px 32px rgb(53 112 44 / 10%);
 }
 
 .product-image {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 0.88;
-  background: #e6ebe0;
+  background: #f3f8ec;
   object-fit: cover;
 }
 
@@ -284,9 +362,9 @@ label[for="search"] {
 
 .product-id {
   margin: 0 0 0.65rem;
-  color: #8a9482;
-  font-size: 0.62rem;
-  font-weight: 700;
+  color: #7ea356;
+  font-size: 0.64rem;
+  font-weight: 800;
   letter-spacing: 0.14em;
 }
 
@@ -299,61 +377,68 @@ label[for="search"] {
 
 .product-details h3 {
   margin: 0;
-  color: #2c3d21;
+  color: #25411d;
   font-size: 1.1rem;
   letter-spacing: -0.04em;
 }
 
 .product-price {
   margin: 0;
-  color: #546349;
-  font-size: 0.94rem;
-  font-weight: 700;
+  color: #35702c;
+  font-size: 0.95rem;
+  font-weight: 800;
 }
 
 .product-add-button {
+  width: 100%;
   min-height: 44px;
   margin-top: 1rem;
   padding: 0.65rem 0.9rem;
-  border: 1px solid #5a7f3a;
+  border: 2px solid #35702c;
   border-radius: 999px;
-  background: transparent;
-  color: #5a7f3a;
+  background: #f6fbf0;
+  color: #2e6b27;
   cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 650;
-  transition: background 160ms ease, color 160ms ease;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .product-add-button:hover {
-  background: #5a7f3a;
-  color: #faf9f5;
+  border-color: #35702c;
+  background: #35702c;
+  color: #ffffff;
 }
 
 .load-error {
   grid-column: 1 / -1;
-  color: #a33434;
+  color: #c23b3b;
 }
 
 #message {
   margin: 0 0 1rem;
+  color: #35702c;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .site-footer {
   min-height: 100px;
   padding: 1.5rem max(1.5rem, calc((100% - 1200px) / 2));
-  border-top: 1px solid #e1e3d9;
+  border-top: 2px solid #e1edd2;
+  background: #f7fbf2;
 }
 
 .site-footer p {
   margin: 0;
-  color: #77836e;
-  font-size: 0.78rem;
+  color: #5d7d4e;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 :focus-visible {
-  outline: 3px solid #5a7f3a;
+  outline: 3px solid #7eb838;
   outline-offset: 2px;
 }
 
@@ -365,7 +450,7 @@ label[for="search"] {
 
 @media (max-width: 760px) {
   .hero {
-    min-height: 400px;
+    min-height: 410px;
     grid-template-columns: 1fr 0.8fr;
   }
 
@@ -393,6 +478,7 @@ label[for="search"] {
   }
 
   .nav-link {
+    padding: 0.45rem 0.85rem;
     font-size: 0.78rem;
   }
 
@@ -400,6 +486,7 @@ label[for="search"] {
     display: flex;
     min-height: 0;
     flex-direction: column;
+    border-width: 4px;
   }
 
   .hero-copy {
@@ -407,7 +494,7 @@ label[for="search"] {
   }
 
   .hero h1 {
-    font-size: 3.5rem;
+    font-size: 3.4rem;
   }
 
   .hero-description {
@@ -423,7 +510,7 @@ label[for="search"] {
 
   .hero-photo img {
     max-height: none;
-    border-radius: 100px 100px 6px 6px;
+    border-radius: 100px 100px 12px 12px;
   }
 
   .photo-caption {
@@ -432,14 +519,14 @@ label[for="search"] {
   }
 
   .hero-stamp {
-    top: 2rem;
+    top: 1.5rem;
     right: 1.5rem;
     width: 65px;
     height: 65px;
   }
 
   .products-section {
-    padding: 4rem 0;
+    padding: 3.5rem 0;
   }
 
   .section-heading {
@@ -449,7 +536,7 @@ label[for="search"] {
   }
 
   .products {
-    gap: 0.7rem;
+    gap: 0.75rem;
   }
 
   .product-info {
