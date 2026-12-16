@@ -4,6 +4,7 @@ import { loadCart, saveCart } from "./storage.js";
 
 const productsList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const count = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const cartList = document.querySelector("#cart");
@@ -89,6 +90,7 @@ function update(change) {
 
 function renderProducts(products) {
   productsList.replaceChildren();
+  count.textContent = `상품 ${products.length}개`;
 
   for (const product of products) {
     const card = document.createElement("li");
@@ -163,7 +165,7 @@ try {
 
         message.className = "";
         if (filteredProducts.length === 0) {
-          productsList.replaceChildren();
+          renderProducts(filteredProducts);
           message.textContent =
             "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.";
         } else {
@@ -180,6 +182,7 @@ try {
       });
 
       if (originalProducts.length === 0) {
+        renderProducts(originalProducts);
         if (!restored.warning) {
           message.textContent = "등록된 상품이 없습니다.";
         }
