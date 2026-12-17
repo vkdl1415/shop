@@ -70,7 +70,7 @@ npm.cmd test
 
 ## 배포
 
-GitHub Pages를 사용합니다. `.github/workflows/ci.yml`에서 배포 파일 경로는 저장소 맨 위 폴더인 `.`으로 설정되어 있습니다. Azure Static Web Apps의 `app_location`, `output_location`, `skip_app_build` 설정은 이 저장소의 workflow에서 확인되지 않습니다.
+GitHub Pages를 사용합니다. 
 
 배포 주소: <https://vkdl1415.github.io/shop/>
 
